@@ -1,0 +1,97 @@
+.event-intro {
+  position: fixed;
+  z-index: 120;
+  inset: 0;
+  overflow: hidden;
+  background: #000;
+  color: #fff;
+  opacity: 1;
+}
+.event-intro.fade-out {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .9s ease;
+}
+.event-intro__scene {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  perspective: 1000px;
+  perspective-origin: 50% 50%;
+  transform: translateZ(0);
+}
+.event-intro__road {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  transform-style: preserve-3d;
+}
+.event-intro__road.ready { visibility: visible; }
+.event-intro__item {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  overflow: hidden;
+  box-shadow: 0 12px 40px rgb(0 0 0 / 45%);
+  will-change: transform, opacity;
+}
+.event-intro__item img,
+.event-intro__item video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.event-intro__title {
+  position: absolute;
+  z-index: 5;
+  top: 50%;
+  left: 50%;
+  width: max-content;
+  max-width: calc(100% - 40px);
+  margin: 0;
+  opacity: 0;
+  font-family: "Birthstone", cursive;
+  font-size: clamp(38px, 5.6vw, 76px);
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.1;
+  text-align: center;
+  text-shadow: 0 4px 30px rgb(0 0 0 / 72%);
+  transform: translate(-50%, -50%) scale(.96);
+  pointer-events: none;
+}
+.event-intro__outline {
+  color: transparent;
+  -webkit-text-stroke: 1px #fff;
+}
+.event-intro.show-title .event-intro__title {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+  transition: opacity .8s ease .6s, transform .8s ease .6s;
+}
+.event-intro__skip {
+  position: absolute;
+  z-index: 6;
+  top: max(18px, env(safe-area-inset-top));
+  right: max(18px, env(safe-area-inset-right));
+  border: 1px solid rgb(255 255 255 / 40%);
+  border-radius: 999px;
+  background: rgb(0 0 0 / 45%);
+  padding: 9px 15px;
+  color: rgb(255 255 255 / 82%);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+}
+.event-intro__skip:hover { border-color: #ffd400; color: #ffd400; }
+
+@media (max-width: 600px) {
+  .event-intro__title { font-size: clamp(34px, 8vw, 52px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .event-intro.fade-out,
+  .event-intro.show-title .event-intro__title { transition-duration: .01ms; }
+}
